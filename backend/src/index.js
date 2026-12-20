@@ -24,6 +24,10 @@ app.use(
     allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
+app.options(/.*/, (req, res) => {
+  console.log("OPTIONS REQUEST RECEIVED:", req.originalUrl);
+  res.sendStatus(204);
+});
 
 app.use(express.json());
 app.use(cookieParser());
