@@ -1,70 +1,57 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Navbar from "../components/Navbar.jsx";
 import Footer from "../components/Footer.jsx";
-import CreateNote from "../components/Createnote.jsx";
 import NoteTile from "../components/NoteTile.jsx";
 import NoteOpen from "../components/NoteOpen.jsx";
-import axios from "axios";
-import AxiosInstance from "../context/AxiosInstance.js";
+import { useAppContext } from "../context/NoteContext.jsx";
 
 function Home() {
-  const [notes, setNotes] = useState([]);
+  const { notes, loading, updateNote, deleteNote} = useAppContext();
   const [open, setOpen] = useState(false);
-  const [editMode, setEditMode] = useState(false);
+  // const [editMode, setEditMode] = useState(false); dlete
   const [selectNote, setSelectNote] = useState(null);
 
-    const [isCreateOpen, setIsCreateOpen] = useState(false);
-    
-  const fetchNotes = async () => {
-    const res = await AxiosInstance.get("note/getNotes")
-    setNotes(res.data.notes || []);
-  };
-  useEffect(() => {
-    fetchNotes();
-  }, []);
+    // const [isCreateOpen, setIsCreateOpen] = useState(false);
+  // const fetchNotes = async () => {
+  //   const res = await AxiosInstance.get("note/getNotes")
+  //   setNotes(res.data.notes || []);
+  // };
+  // useEffect(() => {
+  //   fetchNotes();
+  // }, []);
 
   const handleEdit = async (id, updatedFields) => {
-    try{
-const res = await AxiosInstance.patch(
-         `note/notes/${id}`,
-       updatedFields,
-      // { withCredentials: true }
-      );
-     const updatedFields = res.data;
+    try {
+      const updatedNote = await updateNote(id, updatedFields);
 
-      setNotes((prevNotes) =>
-        prevNotes.map((note) =>
-        note._id === id ? {...note, updatedNote} : note));
       if (selectNote?._id === id) {
-        setSelectNote((prev) =>({...prev,...updatedNote}));
+        setSelectNote(updatedNote);
       }
-    } catch(error) {
-      console.error("edit failed:", error.response?.data || error.message);
-    throw error;
-    } 
+    } catch (error) {
+      console.error("Edit failed:", error);
+    }
   };
 
   const handleDelete = async (id) => {
-  try {
-    await axios.delete(`http://localhost:3000/note/notes/${id}`, {
-      withCredentials: true,
-    });
-    setNotes((prevNotes) =>
-      prevNotes.filter((note) => note._id !== id)
-    );
-    if (selectNote?._id === id){
-      setOpen(false)
-      setSelectNote(null)
+    try {
+      await deleteNote(id);
+
+      if (selectNote?._id === id) {
+        setOpen(false);
+        setSelectNote(null);
+      }
+    } catch (error) {
+      console.error("Delete failed:", error);
     }
-  } catch (error) {
-    console.error("Delete failed:", error.response?.data || error.message);
-  }
-};
+  };
 
   const openNote = (note) => {
     setSelectNote(note);
     setOpen(true);
   };
+    if (loading) {
+    return <p>Loading...</p>;
+  }
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -111,7 +98,7 @@ const res = await AxiosInstance.patch(
         </div>
       )}
     </div>
-  );
+  );  
 }
 
 export default Home;

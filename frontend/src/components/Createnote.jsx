@@ -1,23 +1,25 @@
 import axios from "axios";
 import { useState } from "react";
+import { useAppContext } from "../context/NoteContext.jsx";
 
-function CreateNote({ onClose, onNoteAdded }) {
+function CreateNote({ onClose}) {
   const [title, setTitle] = useState("");
   const [desc, setDesc] = useState("");
+  const {createNote} = useAppContext();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-    await axios.post("http://localhost:3000/note/addNote", {
-      title,
-      desc},
-      {
-        withCredentials:true,
-      }
-    );
+    // await axios.post("http://localhost:3000/note/addNote", {
+    //   title,
+    //   desc},
+    //   {
+    //     withCredentials:true,
+    //   }
+    // );
+    await createNote({title, desc});
     setTitle("");
     setDesc("");
-    onNoteAdded();
     onClose();
   } catch (error){
     console.error("Error creating note:", error);

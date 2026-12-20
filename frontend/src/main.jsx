@@ -7,8 +7,8 @@ import { NoteProvider } from './context/NoteContext.jsx';
 
 createRoot(document.getElementById("root")).render(
   <BrowserRouter>
-  {/* <NoteProvider> */}
+  <NoteProvider>
   <App />
-  {/* </NoteProvider> */}
+  </NoteProvider>
   </BrowserRouter>
   );
