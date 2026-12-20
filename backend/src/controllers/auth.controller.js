@@ -1,11 +1,18 @@
 import Auth from "../schema/auth.schema.js";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
+  
+const cookieOptions = {
+  httpOnly: true,
+  secure: true,
+  sameSite: "none",
+  maxAge: 15 * 24 * 60 * 60 * 1000
+};
 
 export const register = async (req, res) => {
   try {
     const { email, password } = req.body;
-    console.log("Data", email, password);
+    console.log("Data", email);
     // email = email?.trim().toLowerCase();
     // password = password?.trim();
 
@@ -37,8 +44,8 @@ export const register = async (req, res) => {
       { expiresIn: "15d" },
     );
     
-    console.log("TOKEN", token);
-    res.cookie("token", token);
+    // console.log("TOKEN", token);
+    res.cookie("token", token, cookieOptions);
     res.status(200).json({ message: "user created", register });
   } catch (error) {
     return res.status(500).json({ message: "Server error", error });
@@ -49,7 +56,7 @@ export const login = async (req, res) => {
   let { email, password } = req.body;
   email = email?.trim();
   password = password?.trim();
-  console.log("password", password);
+  // console.log("password", password);
   if (!email || !password) {
     return res.status(400).json({ message: "Username and password required" });
   }
@@ -71,12 +78,19 @@ export const login = async (req, res) => {
     { expiresIn: "15d" },
   );
 
-  res.cookie("token", token);
-  return res.status(200).json({ message: "Login successful", login, token });
+  res.cookie("token", token, cookieOptions);
+  return res.status(200).json({ message: "Login successful",user: {
+    _id: login._id,
+    email: login.email
+  }});
 };
 
 export const logout = async (req, res) => {
-    res.clearCookie("token");
+    res.clearCookie("token", {
+    httpOnly: true,
+    secure: true,
+    sameSite: "none"
+  });
     return res.status(200).json({
       message: "Logged out",
   });
