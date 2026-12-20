@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const AxiosInstance = axios.create({
-    baseURL:"noteapp-production-160bbbcd.up.railway.app",
+    baseURL: import.meta.env.VITE_API_URL,
     // baseURL:"http://localhost:3000/",
     withCredentials:true
 })
