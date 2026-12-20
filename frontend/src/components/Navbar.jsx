@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import CreateNote from "../components/Createnote.jsx";
 import { useNavigate } from "react-router-dom";
+import AxiosInstance from "../context/AxiosInstance.js";
 
 function Navbar() {
   const navigate = useNavigate();
@@ -12,10 +13,7 @@ function Navbar() {
   useEffect(() => {
     const checkProfile = async () => {
       try {
-        const response = await fetch("http://localhost:3000/profile/get", {
-          method: "GET",
-          credentials: "include",
-        });
+        const response = await AxiosInstance.get("/profile/get");
         console.log("Profile response:", response.status);
 
         if (response.ok) {
@@ -42,11 +40,12 @@ function Navbar() {
     }
   };
   const handleLogout = async () => {
-    const response = await fetch("http://localhost:3000/auth/logout", {
-      method: "POST",
-      credentials: "include",  
-    });
-    navigate('/');
+    try {
+    await AxiosInstance.post("/auth/logout");
+    navigate("/");
+  } catch (error) {
+    console.error("Logout error:", error);
+  }
   };
 
   return (

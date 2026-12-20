@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
+import AxiosInstance from "../context/AxiosInstance.js";
 import { useNavigate } from "react-router-dom";
 
 function Login() {
@@ -7,23 +7,21 @@ function Login() {
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-      // const res = join below line if problem
-      await axios.post(
-        "http://localhost:3000/auth/login",
-        {
-          email,
-          password,
-        },
-        {
-          withCredentials: true,
-        },
-      );
-      navigate("/main");
+const handleSubmit = async (e) => {
+  e.preventDefault();
+  try {
+    await AxiosInstance.post("/auth/login", {
+      email,
+      password,
+    });
 
+    navigate("/main");
 
+  } catch (error) {
+    console.error("Login error:", error);
+    alert(error.response?.data?.message || "Login failed");
   }
+};
   return (
     <div className="min-h-screen flex items-center justify-center bg-purple-600">
       <div className="bg-white shadow-lg rounded-lg p-8 w-full max-w-md">

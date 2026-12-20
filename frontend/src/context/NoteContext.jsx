@@ -31,6 +31,7 @@ const createNote = async(note)=> {
     return res.data
   } catch (error) {
     console.log("error creating:", error);
+    throw error;
   }
 };
 

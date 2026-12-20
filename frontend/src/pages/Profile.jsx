@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import AxiosInstance from "../context/AxiosInstance.js";
 
 function Profile() {
   const [profile, setProfile] = useState(null);
@@ -9,9 +9,7 @@ function Profile() {
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        const response = await axios.get("http://localhost:3000/profile/get", {
-          withCredentials: true,
-        });
+        const response = await AxiosInstance.get("/profile/get");
         console.log(response.data);
 
         setProfile(response.data.profile);

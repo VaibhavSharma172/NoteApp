@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
+import AxiosInstance from "../context/AxiosInstance.js";
 import { useNavigate } from "react-router-dom";
 
 function CreateProfile() {
@@ -28,9 +28,7 @@ function CreateProfile() {
       formData.append("contact", contact);
       formData.append("image", image);
 
-      await axios.post("http://localhost:3000/profile/create", formData, {
-        withCredentials: true,
-      });
+      await AxiosInstance.post("/profile/create", formData);
 
       alert("Profile created successfully");
 

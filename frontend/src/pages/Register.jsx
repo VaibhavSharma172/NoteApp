@@ -1,6 +1,7 @@
 import React from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
+import AxiosInstance from "../context/AxiosInstance.js";
 
 function Register() {
   const navigate = useNavigate()
@@ -10,33 +11,24 @@ function Register() {
     formState: { errors },
   } = useForm();
 
-  const onSubmit = async (data) => {
-    try {
-      const response = await fetch("http://localhost:3000/auth/register", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        credentials: "include",
-        body: JSON.stringify(data),
-      });
+const onSubmit = async (data) => {
+  try {
+    const response = await AxiosInstance.post("/auth/register", data);
 
-      const result = await response.json();
+    alert(response.data.message);
+    console.log("User registered:", response.data.register);
 
-      if (!response.ok) {
-        alert(result.message);
-        console.log("response", result.message);
-        return;
-      }
+    navigate("/login");
 
-      alert(result.message);
-      console.log("User registered:", result.register);
+  } catch (error) {
+    console.error("Registration error:", error);
 
-    } catch (error) {
-      console.error("Registration error:", error);
-      alert("Something went wrong. Please try again.")
-    }
-  };
+    alert(
+      error.response?.data?.message ||
+      "Something went wrong. Please try again."
+    );
+  }
+};
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-violet-600">
