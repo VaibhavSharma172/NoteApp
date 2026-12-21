@@ -1,5 +1,6 @@
-import React from "react";
+import React, {useEffect, useState} from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
+import AxiosInstance from "./context/AxiosInstance.js";
 import Hero from "./components/Hero.jsx";
 import Register from "./pages/Register.jsx";
 import Login from "./pages/Login.jsx";
@@ -8,9 +9,32 @@ import Profile from "./pages/Profile.jsx";
 import CreateProfile from "./pages/CreateProfile.jsx";
 
 function PrivateRoute({ children }) {
-  const token = localStorage.getItem("token");
-  return token ? children : <Navigate to="/login" replace />;
+  const [authenticated, setAuthenticated] = useState(null);
+
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        await AxiosInstance.get("/auth/check");
+        setAuthenticated(true);
+      } catch (error) {
+        setAuthenticated(false);
+      }
+    };
+
+    checkAuth();
+  }, []);
+
+  if (authenticated === null) {
+    return <div>Checking authentication...</div>;
+  }
+
+  return authenticated ? children : <Navigate to="/login" replace />;
 }
+
+// function PrivateRoute({ children }) {
+//   const token = localStorage.getItem("token");
+//   return token ? children : <Navigate to="/login" replace />;
+// }
 
 function App() {
   return (

@@ -14,7 +14,8 @@ const handleSubmit = async (e) => {
       email,
       password,
     });
-
+    console.log("Login successful:", response.data);
+    console.log("Navigating to main...");
     navigate("/main");
 
   } catch (error) {
