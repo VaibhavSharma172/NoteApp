@@ -1,0 +1,2 @@
+/api/*  https://noteapp-production-160bbbcd.up.railway.app/:splat  200
+/*      /index.html  200
