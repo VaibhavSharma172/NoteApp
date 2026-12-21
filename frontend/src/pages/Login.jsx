@@ -10,10 +10,7 @@ function Login() {
 const handleSubmit = async (e) => {
   e.preventDefault();
   try {
-    await AxiosInstance.post("/auth/login", {
-      email,
-      password,
-    });
+    const response = await AxiosInstance.post("/auth/login", { email, password });
     console.log("Login successful:", response.data);
     console.log("Navigating to main...");
     navigate("/main");
